@@ -1,0 +1,19 @@
+name: AdamsKanban
+version: '1.0.0'
+main: com.adamsmc.kanban.AdamsKanbanPlugin
+api-version: '1.20'
+description: In-world Kanban board for your server team
+author: AaronOfficial
+
+commands:
+  kanban:
+    description: Manage the Kanban board (OP only)
+    usage: /kanban [add <title> | setboard [x y z facing] | removeboard | reload]
+    aliases: [kb, board]
+    permission: kanban.admin
+    permission-message: "§cOnly server OPs can manage the Kanban board."
+
+permissions:
+  kanban.admin:
+    description: Allows managing the Kanban board
+    default: op

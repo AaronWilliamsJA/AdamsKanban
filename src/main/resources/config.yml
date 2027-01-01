@@ -1,0 +1,81 @@
+# ============================================================
+#  AdamsKanban - configuration
+#
+#  Quick start:
+#    1. Change "server-name" below.
+#    2. In game, run /kanban reload
+#    3. Stand where you want the board and run /kanban setboard
+#
+#  After any edit, save this file and run /kanban reload.
+#
+#  Colors: use a name (gold, aqua, green, red, yellow, white,
+#  gray, dark_gray, light_purple, blue ...) or a hex code in
+#  quotes, like "#FFAA00".
+# ============================================================
+
+# Your server's name. Used wherever {server} appears below.
+server-name: "My Server"
+
+board:
+  # ----- Position -----
+  # Filled in for you by /kanban setboard and /kanban removeboard.
+  # You normally never need to edit these by hand.
+  placed: false
+  world: "world"
+  x: 0.0
+  y: 64.0
+  z: 0.0
+  # Direction the front of the board faces: NORTH, SOUTH, EAST or WEST
+  facing: "NORTH"
+
+  # ----- Header -----
+  # Text at the top of the board.
+  title: "{server} — KANBAN BOARD"
+  title-color: "gold"
+  # Show the "TO DO: 1 | IN PROGRESS: 2 | DONE: 3" line under the title
+  show-totals: true
+
+  # ----- Size -----
+  # Overall size. 1.0 is roughly 10x10 blocks. Allowed: 0.5 to 2.0
+  scale: 1.0
+  # Distance between columns, in blocks at scale 1.0. Allowed: 2.0 to 6.0
+  column-spacing: 3.2
+  # Width of a column before text wraps, in pixels (40 = 1 block at
+  # scale 1.0). If you raise this, raise column-spacing too.
+  # Allowed: 60 to 240
+  column-width: 130
+
+  # ----- Cards -----
+  # Most cards shown per column. Extra tasks show as "+3 more...".
+  # Allowed: 1 to 20 (more than 7 may overlap the header)
+  max-cards-per-column: 7
+  show-assignee: true
+  show-task-id: true
+  # Shown in a column that has no tasks
+  empty-text: "No tasks yet"
+
+  # ----- Panel backgrounds -----
+  header-background: "#16171C"
+  column-background: "#1E2028"
+  # 0 = fully transparent, 255 = solid
+  background-opacity: 230
+
+# Names and colors of the three columns (board and menu).
+columns:
+  todo:
+    name: "TO DO"
+    color: "gold"
+  in-progress:
+    name: "IN PROGRESS"
+    color: "aqua"
+  done:
+    name: "DONE"
+    color: "green"
+
+# The menu that opens with /kanban
+menu:
+  title: "{server} - Kanban"
+  # Play a sound when a task is moved or deleted
+  sounds: true
+  # Let Shift+Click delete a task. Set to false to prevent accidents.
+  allow-delete: true
